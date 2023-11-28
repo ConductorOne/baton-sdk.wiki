@@ -1,6 +1,6 @@
 ## General Guidelines
 
-- In general, prefer code that is easy to read and understand to code that is "elegant" or clever.
+- Prefer code that is easy to read and understand to code that is "elegant" or clever.
 - When in doubt, leave a comment.
 - If you change code near a comment, check to make sure the comment and the code still agree.
 - Tests are good. If you are removing or disabling a test, there had better be a good reason for it.
