@@ -1,0 +1,1 @@
+- When constructing or parsing URLs, use [golang's url library](https://pkg.go.dev/net/url).
