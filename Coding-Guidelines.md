@@ -10,3 +10,4 @@
 ## Concrete Guidelines
 
 - When constructing or parsing URLs, use [golang's url library](https://pkg.go.dev/net/url).
+- Boolean variables should be named `isThing`, `hasThing`, etc.
