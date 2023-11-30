@@ -11,3 +11,4 @@
 
 - When constructing or parsing URLs, use [golang's url library](https://pkg.go.dev/net/url).
 - Boolean variables should be named `isThing`, `hasThing`, etc.
+- When creating/copying new slices, arrays, use `make([]T, 0, len(expectedSize))` with `append` for maximum safety, don't use direct index assignment.
