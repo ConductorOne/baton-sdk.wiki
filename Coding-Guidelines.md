@@ -10,5 +10,6 @@
 ## Concrete Guidelines
 
 - When constructing or parsing URLs, use [golang's url library](https://pkg.go.dev/net/url).
+- For http requests, you should probably use [baton-sdk's http wrapper library](https://github.com/ConductorOne/baton-sdk/tree/main/pkg/uhttp). Here is an example of a connector being ported over to it: https://github.com/ConductorOne/baton-celigo/pull/3.
 - Boolean variables should be named `isThing`, `hasThing`, etc.
-- When creating/copying new slices, arrays, use [`make([]T, 0, len(expectedSize))` with `append`](https://go.dev/play/p/vVgN_JuJin6) for maximum safety, don't use direct index assignment.
+- When creating/copying new slices, arrays, use [`make([]T, 0, len(expectedSize))` with `append`](https://go.dev/play/p/vVgN_JuJin6) for maximum safety. Don't use direct index assignment.
