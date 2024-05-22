@@ -48,21 +48,21 @@ type user, id 1234. no parent resource
 
 type team, id 5678, slug member. parent resource: type org, id 9012
 
-`v1:e:team:5678:org:9012:member`
+`v1:e:team:5678:member:org:9012`
 
 Entitlement: type team, id 5678, slug: member. no parent resource
 
-`v1:e:team:56768:::member`
+`v1:e:team:56768:member`
 
 ### Grant
 
 entitlement type team, id 5678, slug member. parent resource type org, id 9012. principal type user, id 1234, parent resource type team, id 5678
 
-`v1:g:team:5678:org:9012:member:user:1234:team:5678`
+`v1:g:team:5678:member:org:9012:user:1234:team:5678`
 
 entitlement type team, id 5678, slug member. no parent resource. principal type user, id 1234, no parent resource
 
-`v1:g:team:5678:::member:user:1234`
+`v1:g:team:5678:member:::user:1234`
 
 
 
