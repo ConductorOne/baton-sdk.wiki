@@ -28,7 +28,7 @@ Entitlement: `bid:e:<resource_type>/<resource_id>/<entitlement_slug>:<parent_res
 
 Grant: `bid:g:<entitlement_resource_type>/<entitlement_resource_id>/<entitlement_slug>:<entitlement_parent_resource_type>/<entitlement_parent_resource_id>:<principal_resource_type>/<principal_resource_id>:<principal_parent_resource_type>/<principal_parent_resource_id>`
 
-Trailing colons and slashes are omitted. Empty values in the middle must still have colons. Colons are escaped with backslash. Backslash is escaped with backslash.
+Trailing colons and slashes are omitted. Empty values in the middle must still have colons. Colons and slashes are escaped with backslash. Backslash is escaped with backslash.
 
 
 ## Examples
