@@ -22,13 +22,13 @@ Currently, each connector specifies its own ID format for resources, entitlement
 
 ## Proposed Format
 
-Resource: `<version>:r:<resource_type>:<resource_id>:<parent_resource_type>:<parent_resource_id>`
+Resource: `bid:r:<resource_type>/<resource_id>:<parent_resource_type>/<parent_resource_id>`
 
-Entitlement: `<version>:e:<resource_type>:<resource_id>:<parent_resource_type>:<parent_resource_id>:<entitlement_slug>`
+Entitlement: `bid:e:<resource_type>/<resource_id>/<entitlement_slug>:<parent_resource_type>/<parent_resource_id>`
 
-Grant: `<version>:g:<entitlement_resource_type>:<entitlement_resource_id>:<entitlement_parent_resource_type>:<entitlement_parent_resource_id>:<entitlement_slug>:<principal_resource_type>:<principal_resource_id>:<principal_parent_resource_type>:<principal_parent_resource_id>`
+Grant: `bid:g:<entitlement_resource_type>/<entitlement_resource_id>/<entitlement_slug>:<entitlement_parent_resource_type>/<entitlement_parent_resource_id>:<principal_resource_type>/<principal_resource_id>:<principal_parent_resource_type>/<principal_parent_resource_id>`
 
-Trailing colons are omitted. Empty values in the middle must still have colons.
+Trailing colons and slashes are omitted. Empty values in the middle must still have colons. Colons are escaped with backslash. Backslash is escaped with backslash.
 
 
 ## Examples
@@ -37,33 +37,29 @@ Trailing colons are omitted. Empty values in the middle must still have colons.
 
 type user, id 1234. parent resource: type group, id 5678
 
-`v1:r:user:1234:group:5678`
+`bid:r:user/1234:group/5678`
 
 type user, id 1234. no parent resource
 
-`v1:r:user:1234`
+`bid:r:user/1234`
 
 
 ### Entitlement
 
 type team, id 5678, slug member. parent resource: type org, id 9012
 
-`v1:e:team:5678:member:org:9012`
+`bid:e:team/5678/member:org/9012`
 
 Entitlement: type team, id 5678, slug: member. no parent resource
 
-`v1:e:team:56768:member`
+`bid:e:team/56768/member`
 
 ### Grant
 
 entitlement type team, id 5678, slug member. parent resource type org, id 9012. principal type user, id 1234, parent resource type team, id 5678
 
-`v1:g:team:5678:member:org:9012:user:1234:team:5678`
+`bid:g:team/5678/member:org/9012:user/1234:team/5678`
 
 entitlement type team, id 5678, slug member. no parent resource. principal type user, id 1234, no parent resource
 
-`v1:g:team:5678:member:::user:1234`
-
-
-
-
+`bid:g:team/5678/member::user/1234`
