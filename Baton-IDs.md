@@ -14,30 +14,30 @@ Currently, each connector specifies its own ID format for resources, entitlement
 
 - Versioned
 - Short
-- Human readable (ish)
+- Human readable
 - Given just an ID, can determine whether it's a resource, an entitlement, or a grant.
 - Contains all the info needed to read or mess with the relevant resource/entitlement/grant.
 - Can contain parent resource info (so grant/revoke always works)
 
 
-## Proposed Format
+## Format
 
-Resource: `bid:r:<resource_type>/<resource_id>:<parent_resource_type>/<parent_resource_id>`
+Resource: `bid:r:<parent_resource_type>/<parent_resource_id>/<resource_type>/<resource_id>`
 
-Entitlement: `bid:e:<resource_type>/<resource_id>/<entitlement_slug>:<parent_resource_type>/<parent_resource_id>`
+Entitlement: `bid:e:<parent_resource_type>/<parent_resource_id>/<resource_type>/<resource_id>:<entitlement_slug>`
 
-Grant: `bid:g:<entitlement_resource_type>/<entitlement_resource_id>/<entitlement_slug>:<entitlement_parent_resource_type>/<entitlement_parent_resource_id>:<principal_resource_type>/<principal_resource_id>:<principal_parent_resource_type>/<principal_parent_resource_id>`
+Grant: `bid:g:<entitlement_parent_resource_type>/<entitlement_parent_resource_id>/<entitlement_resource_type>/<entitlement_resource_id>:<entitlement_slug>:<principal_parent_resource_type>/<principal_parent_resource_id>/<principal_resource_type>/<principal_resource_id>`
 
-Trailing colons and slashes are omitted. Empty values in the middle must still have colons. Colons and slashes are escaped with backslash. Backslash is escaped with backslash.
+Trailing colons and slashes are omitted. Empty values in the middle must still have colons. Colons and slashes in values are escaped with backslash. Backslash is escaped with backslash.
 
 
 ## Examples
 
 ### Resource
 
-type user, id 1234. parent resource: type group, id 5678
+type user, id 1234. parent resource type group, id 5678
 
-`bid:r:user/1234:group/5678`
+`bid:r:group/5678/user/1234`
 
 type user, id 1234. no parent resource
 
@@ -46,20 +46,21 @@ type user, id 1234. no parent resource
 
 ### Entitlement
 
-type team, id 5678, slug member. parent resource: type org, id 9012
+type team, id 5678, slug member. parent resource type org, id 9012
 
-`bid:e:team/5678/member:org/9012`
+`bid:e:org/9012/team/5678:member`
 
 Entitlement: type team, id 5678, slug: member. no parent resource
 
-`bid:e:team/56768/member`
+`bid:e:team/56768:member`
+
 
 ### Grant
 
 entitlement type team, id 5678, slug member. parent resource type org, id 9012. principal type user, id 1234, parent resource type team, id 5678
 
-`bid:g:team/5678/member:org/9012:user/1234:team/5678`
+`bid:g:org/9012/team/5678:member:team/5678/user/1234`
 
 entitlement type team, id 5678, slug member. no parent resource. principal type user, id 1234, no parent resource
 
-`bid:g:team/5678/member::user/1234`
+`bid:g:team/5678:member:user/1234`
