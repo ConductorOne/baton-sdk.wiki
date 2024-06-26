@@ -33,9 +33,9 @@ A compressed SQLite database that stores which users have access to which resour
 
 Adding and removing users' access to resources. The verbs we use are "grant" and "revoke".
 
-> In is the Entitlements empty for Users?
+> In my connector, why is the `Entitlements()` method empty in `users.go`?
 
-Users are the thing that are granted an entitlement. They aren't 
+Users are the thing that are granted an entitlement, they aren't entitlements.
 
 > What is a trait?
 
