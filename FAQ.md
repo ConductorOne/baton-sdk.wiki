@@ -3,6 +3,7 @@ This page is meant to be a dump of questions and answers for people learning
 about connectors. The hope is that similar questions can be grouped together and
 condensed into new wiki articles.
 
+# FAQs
 > What is pagination?
 
 When a user requests data from a server's API, there can be a couple reasons why
